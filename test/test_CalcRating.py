@@ -40,3 +40,7 @@ class TestCalcRating:
             rating_score = rating[student]
             assert pytest.approx(rating_score,
                                  abs=0.001) == input_data[1][student]
+
+    def test_calc_skips_students_without_grades(self) -> None:
+        data = {'Анна': [], 'Олег': [('математика', 61)]}
+        assert CalcRating(data).calc() == {'Олег': 61.0}

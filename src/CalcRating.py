@@ -9,9 +9,10 @@ class CalcRating:
         self.rating: RatingType = {}
 
     def calc(self) -> RatingType:
-        for key in self.data:
-            self.rating[key] = 0.0
-            for subject in self.data[key]:
-                self.rating[key] += subject[1]
-            self.rating[key] /= len(self.data[key])
+        self.rating.clear()
+        for name, subjects in self.data.items():
+            if subjects:
+                self.rating[name] = sum(
+                    score for _, score in subjects
+                ) / len(subjects)
         return self.rating
