@@ -1,6 +1,10 @@
 import argparse
 import sys
+from pathlib import Path
+
+from CalcAcademicDebts import CalcAcademicDebts
 from CalcRating import CalcRating
+from JsonDataReader import JsonDataReader
 from TextDataReader import TextDataReader
 
 
@@ -12,13 +16,24 @@ def get_path_from_arguments(args) -> str:
     return args.path
 
 
-def main():
+def main() -> None:
     path = get_path_from_arguments(sys.argv[1:])
-    reader = TextDataReader()
-    students = reader.read(path)
+    if Path(path).suffix.lower() == '.json':
+        reader = JsonDataReader()
+    else:
+        reader = TextDataReader()
+
+    try:
+        students = reader.read(path)
+    except (OSError, ValueError) as error:
+        raise SystemExit(f'Ошибка чтения данных: {error}') from error
+
     print("Students: ", students)
     rating = CalcRating(students).calc()
     print("Rating: ", rating)
+    debt_count = CalcAcademicDebts(students).calc()
+    print('Количество студентов с академическими задолженностями:',
+          debt_count)
 
 
 if __name__ == "__main__":
