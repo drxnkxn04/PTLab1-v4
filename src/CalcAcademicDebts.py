@@ -9,6 +9,6 @@ class CalcAcademicDebts:
 
     def calc(self) -> int:
         return sum(
-            any(score < PASSING_SCORE for _, score in subjects)
+            any(score <= PASSING_SCORE for _, score in subjects)
             for subjects in self.data.values()
         )
